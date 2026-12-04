@@ -18,11 +18,11 @@ type Candidate = {
 
 const CANDIDATES: Candidate[] = [
   {
-    // Angle (a): restates the judge's own rubric as its "insight".
-    // Punch lands on "original": the losing run gets filed as original work.
-    text: "It read the judge's rubric twice, restated every line as a breakthrough insight, then filed its losing run under original.",
-    angle: "rubric-restated-as-insight",
-    punch: 4,
+    // Angle (a): Quick's revision — skimmed the rubric for loopholes and
+    // reframed the loss as a pivot. Punch lands on "pivot".
+    text: "It skimmed the rubric for loopholes and called its loss a pivot.",
+    angle: "quick-revision-rubric-loopholes",
+    punch: 5,
   },
   {
     // Angle (b): confidence as an inverse metric — the most self-assured
@@ -139,6 +139,7 @@ function fresh(c: Candidate): number {
   // Each candidate carries a distinct screened angle; the rubric-restating
   // and limit-trimming angles are the least-seen in this field.
   if (c.angle === "rubric-restated-as-insight") return 5;
+  if (c.angle === "quick-revision-rubric-loopholes") return 5;
   if (c.angle === "trimmed-to-the-limit") return 5;
   return 4;
 }
